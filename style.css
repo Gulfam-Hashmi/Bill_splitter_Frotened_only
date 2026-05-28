@@ -1,0 +1,210 @@
+/* ==========================================================================
+   1. RESET & VARIABLES (Setting up modern fonts and colors)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-color: #f0f3f4;
+    --card-bg: #ffffff;
+    --primary-color: #00bf72; /* Emerald Green theme */
+    --primary-hover: #008f55;
+    --output-bg: #0b251a;
+    --text-dark: #2c3e50;
+    --text-light: #7f8c8d;
+    --error-color: #e74c3c;
+}
+
+body {
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   2. THE LAYOUT (Making it two columns on desktop)
+   ========================================================================== */
+.calculator-container {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 850px;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    
+    /* Flexbox layout: children (sections) sit side-by-side */
+    display: flex;
+    gap: 40px;
+}
+
+/* Base rules for both columns */
+.input-section, .output-section {
+    flex: 1; /* Splits the space equally (50% / 50%) */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   3. LEFT COLUMN: INPUT STYLES
+   ========================================================================== */
+.input-group {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+label {
+    color: var(--text-dark);
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #f8f9fa;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    font-weight: 600;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+/* CRITICAL REQUIREMENT: Clear keyboard focus style */
+input[type="number"]:focus {
+    border-color: var(--primary-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 191, 114, 0.15);
+}
+
+/* Tip Grid (3 Buttons + Custom Box) */
+.tip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.tip-btn {
+    background-color: #e2e8f0;
+    color: var(--text-dark);
+    border: none;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tip-btn:hover {
+    background-color: #cbd5e1;
+}
+
+/* CRITICAL REQUIREMENT: Visually distinct active state */
+.tip-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Inline Error Messages */
+.error-msg {
+    color: var(--error-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 4px;
+    min-height: 16px; /* Prevents layout shifting when errors appear */
+}
+
+/* ==========================================================================
+   4. RIGHT COLUMN: OUTPUT STYLES
+   ========================================================================== */
+.output-section {
+    background-color: var(--output-bg);
+    border-radius: 16px;
+    padding: 35px;
+    justify-content: space-between; /* Pushes content up, reset button down */
+}
+
+.output-row, .output-rowHighlight {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.output-rowHighlight {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.output-title {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.output-title.highlight {
+    color: var(--primary-color);
+}
+
+.output-subtitle {
+    color: var(--text-light);
+    font-size: 0.8rem;
+}
+
+.output-value {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.output-value.highlight {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+}
+
+/* Reset Button */
+#reset-btn {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+    margin-top: 20px;
+}
+
+#reset-btn:hover {
+    background-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   5. RESPONSIVENESS (CRITICAL: 360px wide phone handling)
+   ========================================================================== */
+@media (max-width: 700px) {
+    .calculator-container {
+        flex-direction: column; /* Stacks inputs on top of outputs */
+        padding: 20px;
+        gap: 25px;
+    }
+    
+    .tip-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
